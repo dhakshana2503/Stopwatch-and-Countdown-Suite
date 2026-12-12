@@ -1,0 +1,43 @@
+
+{
+    "project": "Stopwatch and Countdown Suite",
+    "version": "1.0.0",
+
+    "countdownPresets": [
+        {
+            "name": "1 Minute",
+            "minutes": 1
+        },
+        {
+            "name": "3 Minutes",
+            "minutes": 3
+        },
+        {
+            "name": "5 Minutes",
+            "minutes": 5
+        },
+        {
+            "name": "10 Minutes",
+            "minutes": 10
+        },
+        {
+            "name": "25 Minutes",
+            "minutes": 25
+        }
+    ],
+
+    "intervalDefaults": {
+        "work": 30,
+        "rest": 15,
+        "rounds": 5
+    },
+
+    "features": [
+        "Stopwatch",
+        "Countdown",
+        "Interval Timer",
+        "Lap Statistics",
+        "Local Storage",
+        "Keyboard Shortcuts"
+    ]
+}

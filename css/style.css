@@ -1,0 +1,1535 @@
+
+/* =================================
+   HOMEPAGE DESIGN
+================================= */
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #1e293b;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 85px 15px 45px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 750;
+    color: #1e293b;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+/* TIMER CARDS */
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 0 80px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 40px 25px 30px;
+    text-align: center;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(15,23,42,0.07);
+    transition: all 0.35s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(37,99,235,0.13);
+}
+
+.feature-icon {
+    font-size: 43px;
+    margin-bottom: 18px;
+}
+
+.feature-card h2 {
+    color: #1e293b;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 58px;
+}
+
+/* BUTTONS */
+
+.button-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 13px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.button-link:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(37,99,235,0.25);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #ffffff;
+    color: #64748b;
+    text-align: center;
+    padding: 23px;
+    font-size: 17px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .home-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navigation {
+        justify-content: center;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 10px 35px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .feature-card {
+        padding: 30px 20px;
+    }
+
+}
+
+/* ==========================================
+   INTERACTIVE HOMEPAGE ANIMATIONS
+========================================== */
+
+/* Smooth page entrance */
+body {
+    animation: pageEntrance 0.9s ease both;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Animated background glow */
+body {
+    background-image:
+        radial-gradient(circle at 10% 20%,
+        rgba(37, 99, 235, 0.07), transparent 30%),
+        radial-gradient(circle at 90% 80%,
+        rgba(99, 102, 241, 0.07), transparent 30%);
+}
+
+/* Hero heading animation */
+.hero h1 {
+    animation: headingEnter 1s ease both;
+    position: relative;
+}
+
+@keyframes headingEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated heading underline */
+.hero h1::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 4px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg, #2563eb, #8b5cf6, #06b6d4
+    );
+    animation: underlineGrow 1s ease 0.5s forwards;
+}
+
+@keyframes underlineGrow {
+    to {
+        width: 180px;
+    }
+}
+
+/* Hero paragraph */
+.hero p {
+    animation: fadeUp 1s ease 0.3s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Interactive feature cards */
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid transparent;
+    animation: cardEntrance 0.8s ease both;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.feature-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Moving shine inside cards */
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.feature-card:hover::before {
+    left: 150%;
+}
+
+/* Card hover effect */
+.feature-card:hover {
+    transform: translateY(-12px) scale(1.025);
+    border-color: #93c5fd;
+    box-shadow:
+        0 15px 35px rgba(37,99,235,0.15),
+        0 0 12px rgba(37,99,235,0.08);
+}
+
+/* Floating timer icons */
+.feature-icon {
+    display: inline-block;
+    animation: iconFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:nth-child(2) .feature-icon {
+    animation-delay: 0.5s;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    animation-delay: 1s;
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.25) rotate(8deg);
+    animation-play-state: paused;
+}
+
+/* Card title animation */
+.feature-card h2 {
+    transition: color 0.3s ease;
+}
+
+.feature-card:hover h2 {
+    color: #2563eb;
+}
+
+/* Interactive buttons */
+.button-link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.button-link:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 22px rgba(37,99,235,0.3);
+}
+
+.button-link:active {
+    transform: scale(0.96);
+}
+
+/* Footer */
+.footer {
+    transition: box-shadow 0.4s ease;
+}
+
+.footer:hover {
+    box-shadow: 0 -5px 20px rgba(37,99,235,0.08);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .hero h1,
+    .hero p,
+    .feature-card,
+    .feature-icon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   COLORFUL ANIMATED BACKGROUND
+================================= */
+
+body {
+    background: linear-gradient(
+        -45deg,
+        #dbeafe,
+        #e9d5ff,
+        #fce7f3,
+        #cffafe,
+        #ede9fe
+    );
+
+    background-size: 400% 400%;
+    animation: colorfulBackground 15s ease infinite;
+}
+
+@keyframes colorfulBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background-position: 50% 100%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background-position: 50% 0%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Keep cards white */
+.feature-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Soft colourful hero text */
+.hero h1 {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed,
+        #db2777
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Colourful footer */
+.footer {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* =================================
+   INDIVIDUAL TIMER CARD COLORS
+================================= */
+
+/* STOPWATCH - BLUE */
+.feature-card:nth-child(1) {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #dbeafe
+    );
+    border-top: 5px solid #2563eb;
+}
+
+.feature-card:nth-child(1) .feature-icon {
+    color: #2563eb;
+    filter: drop-shadow(0 4px 8px #93c5fd);
+}
+
+.feature-card:nth-child(1) h2 {
+    color: #1d4ed8;
+}
+
+/* COUNTDOWN - PURPLE */
+.feature-card:nth-child(2) {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f3e8ff
+    );
+    border-top: 5px solid #9333ea;
+}
+
+.feature-card:nth-child(2) .feature-icon {
+    filter: drop-shadow(0 4px 8px #d8b4fe);
+}
+
+.feature-card:nth-child(2) h2 {
+    color: #9333ea;
+}
+
+/* INTERVAL - GREEN */
+.feature-card:nth-child(3) {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #d1fae5
+    );
+    border-top: 5px solid #059669;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    filter: drop-shadow(0 4px 8px #6ee7b7);
+}
+
+.feature-card:nth-child(3) h2 {
+    color: #059669;
+}
+
+/* DIFFERENT BUTTON COLORS */
+.feature-card:nth-child(1) .button-link {
+    background: #2563eb;
+}
+
+.feature-card:nth-child(2) .button-link {
+    background: #9333ea;
+}
+
+.feature-card:nth-child(3) .button-link {
+    background: #059669;
+}
+
+
+/* INTERVAL - VIOLET THEME */
+
+.feature-card:nth-child(3) {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #ede9fe
+    );
+    border-top: 5px solid #7c3aed;
+}
+
+.feature-card:nth-child(3) h2 {
+    color: #7c3aed;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    filter: drop-shadow(0 4px 8px #c4b5fd);
+}
+
+.feature-card:nth-child(3) .button-link {
+    background: #7c3aed;
+}
+
+.feature-card:nth-child(3) .button-link:hover {
+    background: #6d28d9;
+}
+
+.feature-card:nth-child(3):hover {
+    box-shadow: 0 15px 30px #c4b5fd;
+}
+
+/* =================================
+   COLOURFUL NAVIGATION BAR
+================================= */
+
+.header {
+    background: linear-gradient(
+        100deg,
+        #dbeafe,
+        #ede9fe,
+        #f3e8ff
+    );
+    border-bottom: 2px solid #c4b5fd;
+    box-shadow: 0 5px 18px rgba(99, 102, 241, 0.12);
+}
+
+.logo {
+    color: #4338ca;
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    color: #7c3aed;
+    transform: scale(1.05);
+}
+
+.nav-link {
+    color: #3730a3;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+    color: white;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    transform: translateY(-3px);
+}
+
+/* =================================
+   BEAUTIFUL FOOTER
+================================= */
+
+.footer {
+    background: linear-gradient(
+        100deg,
+        #dbeafe,
+        #ede9fe,
+        #e0e7ff
+    );
+
+    color: #4338ca;
+    border-top: 2px solid #c4b5fd;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 -5px 18px rgba(99, 102, 241, 0.08);
+}
+
+.footer p {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.footer p:hover {
+    color: #7c3aed;
+}
+
+
+
+
+/* =========================================
+   COUNTDOWN PAGE - INTERACTIVE DESIGN
+========================================= */
+
+/* Animated background */
+body[data-page="countdown"] {
+    background: linear-gradient(
+        -45deg,
+        #f3e8ff,
+        #e9d5ff,
+        #ddd6fe,
+        #fce7f3
+    );
+    background-size: 400% 400%;
+    animation: countdownBackground 14s ease infinite;
+}
+
+@keyframes countdownBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main section entrance */
+.countdown-section {
+    animation: countdownEntrance 1s ease both;
+}
+
+@keyframes countdownEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+.countdown-section h1 {
+    color: #312e81;
+    animation: headingEntrance 1s ease;
+}
+
+@keyframes headingEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TIME INPUT BOXES
+========================================= */
+
+.time-inputs input {
+    border: 2px solid #c4b5fd;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffffff, #f5f3ff);
+    color: #4c1d95;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.10);
+    transition: all 0.35s ease;
+}
+
+.time-inputs input:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.20);
+}
+
+.time-inputs input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    background: #ffffff;
+    transform: scale(1.07);
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.15),
+                0 10px 25px rgba(124, 58, 237, 0.20);
+}
+
+/* Input number change animation */
+.time-inputs input.number-changed {
+    animation: inputPulse 0.4s ease;
+}
+
+@keyframes inputPulse {
+    0% { transform: scale(1); }
+    50% {
+        transform: scale(1.10);
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+    }
+    100% { transform: scale(1); }
+}
+
+/* =========================================
+   QUICK PRESET BUTTONS
+========================================= */
+
+.presets button {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 12px rgba(124, 58, 237, 0.18);
+}
+
+.presets button:hover {
+    transform: translateY(-6px) scale(1.07);
+    background: linear-gradient(135deg, #6d28d9, #4f46e5);
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.30);
+}
+
+.presets button:active {
+    transform: scale(0.94);
+}
+
+/* =========================================
+   COUNTDOWN DISPLAY
+========================================= */
+
+#countdownDisplay {
+    color: #5b21b6;
+    text-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    animation: displayGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes displayGlow {
+    from {
+        text-shadow: 0 0 5px rgba(124, 58, 237, 0.15);
+    }
+    to {
+        text-shadow: 0 0 22px rgba(124, 58, 237, 0.45);
+    }
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress-track {
+    overflow: hidden;
+    border-radius: 30px;
+    background: #e9d5ff;
+    box-shadow: inset 0 2px 5px rgba(76, 29, 149, 0.12);
+}
+
+#progressBar {
+    border-radius: 30px;
+    background: linear-gradient(90deg, #7c3aed, #6366f1, #a855f7);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.35);
+}
+
+/* =========================================
+   START PAUSE RESET BUTTONS
+========================================= */
+
+.countdown-buttons button {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.20);
+}
+
+.countdown-buttons button:hover {
+    transform: translateY(-5px) scale(1.06);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30);
+}
+
+.countdown-buttons button:active {
+    transform: scale(0.94);
+}
+
+/* Status message */
+#message {
+    transition: all 0.3s ease;
+    animation: messageFade 0.5s ease;
+}
+
+@keyframes messageFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="countdown"],
+    body[data-page="countdown"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+/* =========================================
+   INTERVAL TIMER - INTERACTIVE DESIGN
+========================================= */
+
+/* Animated blue-purple background */
+body[data-page="interval"] {
+    background: linear-gradient(
+        -45deg,
+        #dbeafe,
+        #e0e7ff,
+        #ede9fe,
+        #cffafe
+    );
+    background-size: 400% 400%;
+    animation: intervalBackground 14s ease infinite;
+}
+
+@keyframes intervalBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main section entrance */
+body[data-page="interval"] .container {
+    animation: intervalEntrance 1s ease both;
+}
+
+@keyframes intervalEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+body[data-page="interval"] h1 {
+    color: #312e81;
+    animation: intervalHeading 1s ease;
+}
+
+@keyframes intervalHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   WORK, REST AND ROUNDS BOXES
+========================================= */
+
+body[data-page="interval"] input[type="number"] {
+    border: 2px solid #c4b5fd;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffffff, #f5f3ff);
+    color: #3730a3;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.12);
+    transition: all 0.35s ease;
+}
+
+body[data-page="interval"] input[type="number"]:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: #7c3aed;
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.22);
+}
+
+body[data-page="interval"] input[type="number"]:focus {
+    outline: none;
+    transform: scale(1.07);
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.15),
+                0 10px 25px rgba(37, 99, 235, 0.20);
+}
+
+body[data-page="interval"] input.number-changed {
+    animation: intervalInputPulse 0.4s ease;
+}
+
+@keyframes intervalInputPulse {
+    0% { transform: scale(1); }
+    50% {
+        transform: scale(1.10);
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    }
+    100% { transform: scale(1); }
+}
+
+/* Input labels */
+body[data-page="interval"] label {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+body[data-page="interval"] label:hover {
+    color: #7c3aed;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   TIMER DISPLAY
+========================================= */
+
+body[data-page="interval"] #timerDisplay {
+    color: #4f46e5;
+    text-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    animation: intervalTimerGlow 2.5s ease-in-out infinite alternate;
+    transition: all 0.3s ease;
+}
+
+@keyframes intervalTimerGlow {
+    from {
+        text-shadow: 0 0 5px rgba(99, 102, 241, 0.15);
+    }
+    to {
+        text-shadow: 0 0 22px rgba(124, 58, 237, 0.45);
+    }
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+body[data-page="interval"] .progress-bar {
+    overflow: hidden;
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+body[data-page="interval"] .progress-track {
+    overflow: hidden;
+    border-radius: 30px;
+    background: #e0e7ff;
+    box-shadow: inset 0 2px 5px rgba(79, 70, 229, 0.12);
+}
+
+/* =========================================
+   START, PAUSE AND RESET BUTTONS
+========================================= */
+
+body[data-page="interval"] button {
+    transition: all 0.3s ease;
+}
+
+body[data-page="interval"] button:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
+}
+
+body[data-page="interval"] button:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+body[data-page="interval"] button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ROUND COUNTER AND STATUS
+========================================= */
+
+body[data-page="interval"] .status,
+body[data-page="interval"] #status {
+    transition: all 0.3s ease;
+    animation: intervalStatusFade 0.5s ease;
+}
+
+@keyframes intervalStatusFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation */
+body[data-page="interval"] .nav-link {
+    transition: all 0.3s ease;
+}
+
+body[data-page="interval"] .nav-link:hover {
+    transform: translateY(-3px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="interval"],
+    body[data-page="interval"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   LETTER-BY-LETTER TYPING ANIMATION
+================================= */
+
+.hero h1 {
+    width: 0;
+    max-width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #7c3aed;
+    animation:
+        typing 3s steps(31, end) forwards,
+        cursorBlink 0.7s step-end infinite;
+}
+
+/* Typing effect */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 31ch;
+    }
+}
+
+/* Blinking cursor */
+@keyframes cursorBlink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+    .hero h1 {
+        white-space: normal;
+        width: auto;
+        max-width: 100%;
+        border-right: none;
+        animation: headingFade 1.5s ease both;
+    }
+
+    @keyframes headingFade {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* =====================================
+   EXTRA STOPWATCH INTERACTIVE EFFECTS
+===================================== */
+
+/* Stopwatch heading */
+body[data-page="stopwatch"] h1 {
+    animation: stopHeading 1s ease both;
+}
+
+@keyframes stopHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Timer display */
+body[data-page="stopwatch"] #display {
+    transition: all 0.3s ease;
+    animation: stopGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes stopGlow {
+    from {
+        text-shadow: 0 0 5px rgba(37, 99, 235, 0.15);
+    }
+    to {
+        text-shadow: 0 0 25px rgba(37, 99, 235, 0.5);
+    }
+}
+
+/* Timer display hover */
+body[data-page="stopwatch"] #display:hover {
+    transform: scale(1.06);
+    color: #1d4ed8;
+}
+
+/* All stopwatch buttons */
+body[data-page="stopwatch"] button {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button hover */
+body[data-page="stopwatch"] button:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    filter: brightness(1.08);
+}
+
+/* Button click */
+body[data-page="stopwatch"] button:active:not(:disabled) {
+    transform: scale(0.93);
+}
+
+/* Lap button */
+body[data-page="stopwatch"] button:hover {
+    cursor: pointer;
+}
+
+/* Lap records heading */
+body[data-page="stopwatch"] h2 {
+    transition: color 0.3s ease;
+}
+
+body[data-page="stopwatch"] h2:hover {
+    color: #2563eb;
+}
+
+/* Lap records */
+body[data-page="stopwatch"] .lap-list li {
+    transition: all 0.35s ease;
+    animation: lapSlide 0.5s ease both;
+}
+
+@keyframes lapSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+body[data-page="stopwatch"] .lap-list li:hover {
+    transform: translateX(8px);
+    border-color: #2563eb;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* Footer */
+body[data-page="stopwatch"] .footer {
+    transition: all 0.3s ease;
+}
+
+body[data-page="stopwatch"] .footer:hover {
+    color: #2563eb;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="stopwatch"] *,
+    body[data-page="stopwatch"] *::before,
+    body[data-page="stopwatch"] *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================
+   STOPWATCH PAGE - INTERACTIVE DESIGN
+========================================= */
+
+/* Animated blue-purple background */
+body[data-page="stopwatch"] {
+    background: linear-gradient(
+        -45deg,
+        #dbeafe,
+        #e0e7ff,
+        #ede9fe,
+        #cffafe
+    );
+    background-size: 400% 400%;
+    animation: stopwatchBackground 14s ease infinite;
+}
+
+@keyframes stopwatchBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main section entrance */
+.stopwatch-section {
+    animation: stopwatchEntrance 1s ease both;
+}
+
+@keyframes stopwatchEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading animation */
+.stopwatch-section h1 {
+    color: #1e3a8a;
+    animation: stopwatchHeading 1s ease;
+}
+
+@keyframes stopwatchHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   STOPWATCH DISPLAY
+========================================= */
+
+#display {
+    color: #2563eb;
+    text-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    animation: stopwatchGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes stopwatchGlow {
+    from {
+        text-shadow: 0 0 5px rgba(37, 99, 235, 0.15);
+    }
+    to {
+        text-shadow: 0 0 22px rgba(37, 99, 235, 0.45);
+    }
+}
+
+/* =========================================
+   START / LAP / RESET BUTTONS
+========================================= */
+
+.timer-buttons button {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.20);
+    transition: all 0.3s ease;
+}
+
+.timer-buttons button:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30);
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+}
+
+.timer-buttons button:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+/* Disabled button */
+.timer-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+body[data-page="stopwatch"] .nav-link {
+    transition: all 0.3s ease;
+}
+
+body[data-page="stopwatch"] .nav-link:hover {
+    transform: translateY(-3px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="stopwatch"],
+    body[data-page="stopwatch"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =====================================
+   COUNTDOWN - EXTRA INTERACTIVE EFFECTS
+===================================== */
+
+/* Countdown display glow */
+body[data-page="countdown"] #countdownDisplay {
+    transition: all 0.3s ease;
+    animation: countdownPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes countdownPulse {
+    from {
+        text-shadow: 0 0 5px rgba(124, 58, 237, 0.2);
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 25px rgba(124, 58, 237, 0.55);
+        transform: scale(1.03);
+    }
+}
+
+/* Input boxes */
+body[data-page="countdown"] input {
+    transition: all 0.3s ease;
+}
+
+body[data-page="countdown"] input:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+}
+
+body[data-page="countdown"] input:focus {
+    outline: none;
+    transform: scale(1.06);
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.15);
+}
+
+/* Preset buttons */
+body[data-page="countdown"] button {
+    transition: all 0.3s ease;
+}
+
+body[data-page="countdown"] button:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 10px 22px rgba(124, 58, 237, 0.3);
+    filter: brightness(1.08);
+}
+
+body[data-page="countdown"] button:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+/* Progress bar */
+body[data-page="countdown"] #progressBar {
+    transition: width 0.5s ease;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Page heading */
+body[data-page="countdown"] h1 {
+    animation: countdownHeading 0.9s ease;
+}
+
+@keyframes countdownHeading {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="countdown"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =====================================
+   INTERVAL - EXTRA INTERACTIVE EFFECTS
+===================================== */
+
+/* Interval timer glow */
+body[data-page="interval"] #timerDisplay {
+    transition: all 0.3s ease;
+    animation: intervalPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes intervalPulse {
+    from {
+        text-shadow: 0 0 5px rgba(79, 70, 229, 0.2);
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 25px rgba(124, 58, 237, 0.55);
+        transform: scale(1.03);
+    }
+}
+
+/* Work, Rest and Rounds boxes */
+body[data-page="interval"] input[type="number"] {
+    transition: all 0.3s ease;
+}
+
+body[data-page="interval"] input[type="number"]:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.2);
+}
+
+body[data-page="interval"] input[type="number"]:focus {
+    outline: none;
+    transform: scale(1.06);
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.15);
+}
+
+/* Timer buttons */
+body[data-page="interval"] button {
+    transition: all 0.3s ease;
+}
+
+body[data-page="interval"] button:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.3);
+    filter: brightness(1.08);
+}
+
+body[data-page="interval"] button:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+/* Progress bar */
+body[data-page="interval"] .progress-bar {
+    transition: width 0.5s ease;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+/* Status text */
+body[data-page="interval"] #status {
+    transition: all 0.3s ease;
+    animation: intervalStatus 0.5s ease;
+}
+
+@keyframes intervalStatus {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="interval"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

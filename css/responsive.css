@@ -1,0 +1,141 @@
+
+/* =================================
+   TABLET: 768px TO 1024px
+================================= */
+
+@media (max-width: 1024px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .home-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timer-card {
+        padding: 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =================================
+   MOBILE: 600px AND BELOW
+================================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        padding: 18px 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .hero {
+        padding: 25px 8px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 25px 18px;
+    }
+
+    .timer-card {
+        padding: 22px 12px;
+    }
+
+    .timer-display {
+        font-size: 42px;
+        margin: 25px 0;
+    }
+
+    .button-group {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .button-group button {
+        flex: 1 1 40%;
+        padding: 12px 8px;
+    }
+
+    .input-grid {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .input-grid input {
+        width: 90px;
+        max-width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 14px 5px;
+    }
+
+    .lap-row {
+        font-size: 12px;
+    }
+
+    .footer {
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+    .nav-link {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .timer-display {
+        font-size: 36px;
+    }
+
+    .input-grid input {
+        width: 82px;
+    }
+
+    .timer-card {
+        padding: 18px 8px;
+    }
+}

@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stopwatch | Timer Suite</title>
+
+    <!-- CSS Connections -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .stopwatch-section {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 65px;
+            font-weight: bold;
+            margin: 35px 0;
+            color: #2563eb;
+        }
+
+        .timer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .timer-buttons button:hover {
+            background: #1d4ed8;
+        }
+
+        .lap-list {
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .lap-list li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body data-page="stopwatch">
+
+    <!-- Header -->
+    <header class="header">
+
+        <a href="../index.html" class="logo">
+            ⏱ Timer Suite
+        </a>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="stopwatch.html" class="nav-link active">Stopwatch</a>
+            <a href="countdown.html" class="nav-link">Countdown</a>
+            <a href="interval.html" class="nav-link">Interval</a>
+        </nav>
+
+    </header>
+
+    <!-- Stopwatch Section -->
+    <main class="container">
+
+        <section class="stopwatch-section">
+
+            <h1>Stopwatch</h1>
+
+            <p>Measure elapsed time and record your laps.</p>
+
+            <!-- Timer Display -->
+            <div class="timer-display" id="display">
+                00:00.00
+            </div>
+
+            <!-- Buttons -->
+            <div class="timer-buttons">
+
+                <button id="startBtn">Start</button>
+
+                <button id="lapBtn" disabled>Lap</button>
+
+                <button id="resetBtn">Reset</button>
+
+            </div>
+
+            <!-- Lap Records -->
+            <div class="lap-list">
+
+                <h2>Lap Records</h2>
+
+                <ol id="lapList">
+                    <li>No laps recorded yet.</li>
+                </ol>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p style="text-align:center;">
+            © 2026 Stopwatch and Countdown Suite
+        </p>
+    </footer>
+    <script src="../js/app.js"></script>
+    <!-- Stopwatch JavaScript -->
+    <script>
+        const display = document.getElementById("display");
+        const startBtn = document.getElementById("startBtn");
+        const lapBtn = document.getElementById("lapBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const lapList = document.getElementById("lapList");
+
+        let startTime = 0;
+        let elapsedTime = 0;
+        let animationId = null;
+        let running = false;
+        let lapCount = 0;
+
+        function formatTime(time) {
+            let minutes = Math.floor(time / 60000);
+            let seconds = Math.floor((time % 60000) / 1000);
+            let centiseconds = Math.floor((time % 1000) / 10);
+
+            return (
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0") + "." +
+                String(centiseconds).padStart(2, "0")
+            );
+        }
+
+        function updateDisplay() {
+            let currentTime = elapsedTime +
+                (running ? performance.now() - startTime : 0);
+
+            display.textContent = formatTime(currentTime);
+
+            if (running) {
+                animationId = requestAnimationFrame(updateDisplay);
+            }
+        }
+
+        startBtn.addEventListener("click", function () {
+
+            if (!running) {
+                startTime = performance.now();
+                running = true;
+
+                startBtn.textContent = "Pause";
+                lapBtn.disabled = false;
+
+                cancelAnimationFrame(animationId);
+                animationId = requestAnimationFrame(updateDisplay);
+
+            } else {
+                elapsedTime += performance.now() - startTime;
+                running = false;
+
+                cancelAnimationFrame(animationId);
+
+                startBtn.textContent = "Resume";
+                updateDisplay();
+            }
+        });
+
+        lapBtn.addEventListener("click", function () {
+
+            if (running) {
+                let currentTime = elapsedTime +
+                    performance.now() - startTime;
+
+                lapCount++;
+
+                if (lapCount === 1) {
+                    lapList.innerHTML = "";
+                }
+
+                let li = document.createElement("li");
+
+                li.textContent =
+                    "Lap " + lapCount + " - " +
+                    formatTime(currentTime);
+
+                lapList.prepend(li);
+            }
+        });
+
+        resetBtn.addEventListener("click", function () {
+
+            running = false;
+            elapsedTime = 0;
+            startTime = 0;
+            lapCount = 0;
+
+            cancelAnimationFrame(animationId);
+
+            display.textContent = "00:00.00";
+            startBtn.textContent = "Start";
+            lapBtn.disabled = true;
+
+            lapList.innerHTML =
+                "<li>No laps recorded yet.</li>";
+        });
+
+    </script>
+</body>
+</html>

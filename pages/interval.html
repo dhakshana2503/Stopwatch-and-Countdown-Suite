@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interval Timer | Timer Suite</title>
+
+    <!-- CSS Connections -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .interval-section {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .interval-display {
+            font-size: 65px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 30px 0;
+        }
+
+        .interval-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .interval-inputs input {
+            width: 110px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .interval-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .interval-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .interval-buttons button:hover {
+            background: #1d4ed8;
+        }
+
+        .interval-status {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .interval-info {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .interval-info p {
+            font-size: 17px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: width 0.2s;
+        }
+    </style>
+</head>
+
+<body data-page="interval">
+
+    
+
+    <!-- Header -->
+        <header class="header">
+
+        <a href="../index.html" class="logo">
+            ⏱ Timer Suite
+        </a>
+
+        
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link">Home</a>
+            <a href="stopwatch.html" class="nav-link">Stopwatch</a>
+            <a href="countdown.html" class="nav-link">Countdown</a>
+            <a href="interval.html" class="nav-link active">Interval</a>
+        </nav>
+
+
+    </header>
+
+
+
+    <!-- Main Section -->
+    <main class="container">
+
+        <section class="interval-section">
+
+            <h1>Interval Timer</h1>
+
+            <p>Manage your work and rest sessions effectively.</p>
+
+            <!-- Settings -->
+            <div class="interval-inputs">
+
+                <div>
+                    <label for="workTime">Work (minutes)</label>
+                    <br>
+                    <input type="number" id="workTime"
+                        value="25" min="1" max="180">
+                </div>
+
+                <div>
+                    <label for="restTime">Rest (minutes)</label>
+                    <br>
+                    <input type="number" id="restTime"
+                        value="5" min="1" max="60">
+                </div>
+
+                <div>
+                    <label for="rounds">Rounds</label>
+                    <br>
+                    <input type="number" id="rounds"
+                        value="4" min="1" max="20">
+                </div>
+
+            </div>
+
+            <!-- Status -->
+            <div class="interval-status" id="status">
+                Ready to Start
+            </div>
+
+            <!-- Timer -->
+            <div class="interval-display" id="display">
+                25:00
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Information -->
+            <div class="interval-info">
+
+                <p>
+                    Current Round:
+                    <strong id="currentRound">0</strong>
+                </p>
+
+                <p>
+                    Total Rounds:
+                    <strong id="totalRounds">4</strong>
+                </p>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="interval-buttons">
+
+                <button id="startBtn">Start</button>
+
+                <button id="pauseBtn">Pause</button>
+
+                <button id="resetBtn">Reset</button>
+
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p style="text-align:center;">
+            © 2026 Stopwatch and Countdown Suite
+        </p>
+    </footer>
+    <!-- Storage JavaScript -->
+    <script src="../js/storage.js"></script>
+
+    <!-- Interval JavaScript -->
+    <script>
+
+        const workInput = document.getElementById("workTime");
+        const restInput = document.getElementById("restTime");
+        const roundsInput = document.getElementById("rounds");
+
+        const display = document.getElementById("display");
+        const status = document.getElementById("status");
+        const progressBar = document.getElementById("progressBar");
+
+        const currentRoundDisplay =
+            document.getElementById("currentRound");
+
+        const totalRoundsDisplay =
+            document.getElementById("totalRounds");
+
+        const startBtn = document.getElementById("startBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const message = document.getElementById("message");
+
+        let currentRound = 0;
+        let totalRounds = 4;
+
+        let workSeconds = 1500;
+        let restSeconds = 300;
+
+        let remainingTime = 1500;
+        let phase = "work";
+
+        let running = false;
+        let timer = null;
+        let endTime = 0;
+        let phaseDuration = 1500;
+        // Save Interval Settings
+function saveIntervalSettings() {
+    TimerStorage.save("intervalSettings", {
+        work: workInput.value,
+        rest: restInput.value,
+        rounds: roundsInput.value
+    });
+}
+
+// Restore Interval Settings
+const savedIntervalSettings =
+    TimerStorage.load("intervalSettings");
+
+if (savedIntervalSettings) {
+    workInput.value = savedIntervalSettings.work;
+    restInput.value = savedIntervalSettings.rest;
+    roundsInput.value = savedIntervalSettings.rounds;
+}
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+
+            return (
+                String(minutes).padStart(2, "0") + ":" +
+                String(secs).padStart(2, "0")
+            );
+        }
+
+        function updateDisplay() {
+            display.textContent = formatTime(remainingTime);
+
+            currentRoundDisplay.textContent = currentRound;
+            totalRoundsDisplay.textContent = totalRounds;
+
+            let percentage =
+                ((phaseDuration - remainingTime) / phaseDuration) * 100;
+
+            progressBar.style.width = percentage + "%";
+        }
+
+        function loadSettings() {
+            workSeconds = Number(workInput.value) * 60;
+            restSeconds = Number(restInput.value) * 60;
+            totalRounds = Number(roundsInput.value);
+
+            if (
+                !Number.isInteger(Number(workInput.value)) ||
+                !Number.isInteger(Number(restInput.value)) ||
+                !Number.isInteger(totalRounds) ||
+                workSeconds < 60 ||
+                restSeconds < 60 ||
+                totalRounds < 1 ||
+                totalRounds > 20
+            ) {
+                message.textContent = "Please enter valid timer settings.";
+                return false;
+            }
+
+            message.textContent = "";
+            return true;
+        }
+
+        function prepareWork() {
+            phase = "work";
+            remainingTime = workSeconds;
+            phaseDuration = workSeconds;
+            status.textContent = "Work Time";
+            updateDisplay();
+        }
+
+        function prepareRest() {
+            phase = "rest";
+            remainingTime = restSeconds;
+            phaseDuration = restSeconds;
+            status.textContent = "Rest Time";
+            updateDisplay();
+        }
+
+        function stopTimer() {
+            clearInterval(timer);
+            timer = null;
+            running = false;
+        }
+
+        function tick() {
+            remainingTime = Math.max(
+                0,
+                Math.ceil((endTime - Date.now()) / 1000)
+            );
+
+            updateDisplay();
+
+            if (remainingTime <= 0) {
+                if (phase === "work") {
+
+                    if (currentRound >= totalRounds) {
+                        stopTimer();
+                        status.textContent = "Completed!";
+                        message.textContent = "All rounds completed. Great work!";
+                        return;
+                    }
+
+                    prepareRest();
+
+                    alert("Work session completed! Take a rest.");
+
+                } else {
+
+                    currentRound++;
+
+                    if (currentRound >= totalRounds) {
+                        stopTimer();
+                        status.textContent = "Completed!";
+                        message.textContent = "All rounds completed. Great work!";
+                        return;
+                    }
+
+                    prepareWork();
+
+                    alert("Rest completed! Start working.");
+                }
+
+                endTime = Date.now() + remainingTime * 1000;
+            }
+        }
+
+        function startInterval() {
+            if (running) return;
+
+            if (currentRound === 0 && phase === "work" &&
+                remainingTime === workSeconds) {
+                if (!loadSettings()) return;
+
+                currentRound = 1;
+                prepareWork();
+            }
+
+            if (remainingTime <= 0) return;
+
+            running = true;
+            endTime = Date.now() + remainingTime * 1000;
+
+            timer = setInterval(tick, 200);
+            tick();
+        }
+
+        startBtn.addEventListener("click", startInterval);
+
+        pauseBtn.addEventListener("click", function () {
+            if (!running) return;
+
+            tick();
+
+            if (running) {
+                stopTimer();
+            }
+        });
+
+        resetBtn.addEventListener("click", function () {
+    stopTimer();
+
+    if (!loadSettings()) return;
+
+    // Save settings
+    saveIntervalSettings();
+
+    currentRound = 0;
+    prepareWork();
+
+    status.textContent = "Ready to Start";
+    message.textContent = "";
+});
+
+        [workInput, restInput, roundsInput].forEach(input => {
+    input.addEventListener("change", function () {
+        if (!running && currentRound === 0) {
+            resetBtn.click();
+        }
+    });
+});
+
+        loadSettings();
+        prepareWork();
+        status.textContent = "Ready to Start";
+
+    // Interval Keyboard Shortcuts
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.repeat) return;
+
+        // Space: Start / Pause / Resume
+        if (event.code === "Space") {
+            event.preventDefault();
+
+                if (running) {
+                    pauseBtn.click();
+                } else {
+                    startBtn.click();
+                }
+        }
+
+        // R: Reset
+        if (event.code === "KeyR") {
+            event.preventDefault();
+            resetBtn.click();
+        }
+
+    });
+
+    </script>
+
+</body>
+</html>

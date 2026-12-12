@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Countdown | Timer Suite</title>
+
+    <!-- CSS Connections -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .countdown-section {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .countdown-display {
+            font-size: 65px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 35px 0;
+        }
+
+        .time-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .time-inputs input {
+            width: 90px;
+            padding: 12px;
+            font-size: 18px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .countdown-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-buttons button,
+        .presets button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .presets {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background: #2563eb;
+            transition: width 0.2s;
+        }
+    </style>
+</head>
+
+<body data-page="countdown">
+
+    <!-- Header -->
+    <header class="header">
+
+        <a href="../index.html" class="logo">
+            ⏱ Timer Suite
+        </a>
+
+        <!-- Navigation -->
+        
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link">Home</a>
+
+            <a href="stopwatch.html" class="nav-link">Stopwatch</a>
+
+            <a href="countdown.html" class="nav-link active">Countdown</a>
+
+            <a href="interval.html" class="nav-link">Interval</a>
+        </nav>
+
+
+    </header>
+
+    <!-- Countdown Section -->
+    <main class="container">
+
+        <section class="countdown-section">
+
+            <h1>Countdown Timer</h1>
+
+            <p>Set your time and start the countdown.</p>
+
+            <!-- Time Inputs -->
+            <div class="time-inputs">
+
+                <input type="number" id="hours"
+                    placeholder="Hours" min="0" max="99" value="0">
+
+                <input type="number" id="minutes"
+                    placeholder="Minutes" min="0" max="59" value="1">
+
+                <input type="number" id="seconds"
+                    placeholder="Seconds" min="0" max="59" value="0">
+
+            </div>
+
+            <!-- Preset Buttons -->
+            <h3>Quick Presets</h3>
+
+            <div class="presets">
+                <button data-time="60">1 Min</button>
+                <button data-time="180">3 Min</button>
+                <button data-time="300">5 Min</button>
+                <button data-time="600">10 Min</button>
+                <button data-time="1500">25 Min</button>
+            </div>
+
+            <!-- Display -->
+            <div class="countdown-display" id="countdownDisplay">
+                00:01:00
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="countdown-buttons">
+
+                <button id="startBtn">Start</button>
+
+                <button id="pauseBtn">Pause</button>
+
+                <button id="resetBtn">Reset</button>
+
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p style="text-align:center;">
+            © 2026 Stopwatch and Countdown Suite
+        </p>
+    </footer>
+    <!-- Storage JavaScript -->
+    <script src="../js/storage.js"></script>
+    <!-- Countdown JavaScript -->
+    
+<script>
+    const hoursInput = document.getElementById("hours");
+    const minutesInput = document.getElementById("minutes");
+    const secondsInput = document.getElementById("seconds");
+
+    const display = document.getElementById("countdownDisplay");
+    const progressBar = document.getElementById("progressBar");
+    const message = document.getElementById("message");
+
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let remainingTime = 60;
+    let totalTime = 60;
+    let endTime = 0;
+    let timer = null;
+    let running = false;
+    let audioContext = null;
+
+    // Save settings
+    function saveCountdownSettings() {
+        TimerStorage.save("countdownSettings", {
+            hours: hoursInput.value,
+            minutes: minutesInput.value,
+            seconds: secondsInput.value
+        });
+    }
+
+    // Restore settings when page opens
+    const savedSettings = TimerStorage.load("countdownSettings");
+
+    if (savedSettings) {
+        hoursInput.value = savedSettings.hours;
+        minutesInput.value = savedSettings.minutes;
+        secondsInput.value = savedSettings.seconds;
+    }
+
+    function formatTime(seconds) {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+
+        return [h, m, s]
+            .map(value => String(value).padStart(2, "0"))
+            .join(":");
+    }
+
+    function updateDisplay() {
+        display.textContent = formatTime(remainingTime);
+
+        const percentage = totalTime > 0
+            ? (remainingTime / totalTime) * 100
+            : 0;
+
+        progressBar.style.width = percentage + "%";
+    }
+
+    function getInputTime() {
+        const h = Number(hoursInput.value) || 0;
+        const m = Number(minutesInput.value) || 0;
+        const s = Number(secondsInput.value) || 0;
+
+        return h * 3600 + m * 60 + s;
+    }
+
+    function stopTimer() {
+        clearInterval(timer);
+        timer = null;
+        running = false;
+    }
+
+function playAlarm() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.frequency.value = 800;
+    oscillator.type = "sine";
+
+    gain.gain.value = 0.3;
+
+    oscillator.start();
+
+    setTimeout(() => {
+        oscillator.stop();
+        audioContext.close();
+    }, 1500);
+}
+
+    
+function tick() {
+    remainingTime = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    updateDisplay();
+
+    if (remainingTime <= 0) {
+        stopTimer();
+        message.textContent = "Time is up!";
+
+        playAlarm();
+
+        alert("Countdown finished!");
+    }
+}
+
+
+    // Start button
+    startBtn.addEventListener("click", function () {
+        if (running) return;
+
+        if (remainingTime <= 0) {
+            remainingTime = getInputTime();
+            totalTime = remainingTime;
+        }
+
+        if (remainingTime <= 0) {
+            message.textContent = "Please enter a valid time.";
+            return;
+        }
+
+        message.textContent = "";
+        if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+audioContext.resume();
+        running = true;
+        endTime = Date.now() + remainingTime * 1000;
+
+        timer = setInterval(tick, 200);
+        tick();
+    });
+
+    // Pause button
+    pauseBtn.addEventListener("click", function () {
+        if (!running) return;
+
+        tick();
+        stopTimer();
+    });
+
+    // Reset button
+    resetBtn.addEventListener("click", function () {
+        stopTimer();
+
+        remainingTime = getInputTime();
+        totalTime = remainingTime;
+
+        saveCountdownSettings();
+
+        message.textContent = "";
+        updateDisplay();
+    });
+
+    // Preset buttons
+    document.querySelectorAll(".presets button")
+        .forEach(button => {
+            button.addEventListener("click", function () {
+                stopTimer();
+
+                remainingTime = Number(this.dataset.time);
+                totalTime = remainingTime;
+
+                hoursInput.value = Math.floor(remainingTime / 3600);
+                minutesInput.value = Math.floor((remainingTime % 3600) / 60);
+                secondsInput.value = remainingTime % 60;
+
+                saveCountdownSettings();
+
+                message.textContent = "";
+                updateDisplay();
+            });
+        });
+
+    // Save whenever input values change
+    [hoursInput, minutesInput, secondsInput].forEach(input => {
+        input.addEventListener("change", saveCountdownSettings);
+    });
+
+    // Update timer when input values are edited
+    [hoursInput, minutesInput, secondsInput].forEach(input => {
+        input.addEventListener("change", function () {
+            if (!running) {
+                remainingTime = getInputTime();
+                totalTime = remainingTime;
+                updateDisplay();
+            }
+        });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", function (event) {
+        if (
+            event.target.tagName === "INPUT" ||
+            event.target.tagName === "TEXTAREA"
+        ) {
+            return;
+        }
+
+        if (event.code === "Space") {
+            event.preventDefault();
+
+            if (running) {
+                pauseBtn.click();
+            } else {
+                startBtn.click();
+            }
+        }
+
+        if (event.key.toLowerCase() === "r") {
+            resetBtn.click();
+        }
+    });
+
+    // Load saved time into display
+    remainingTime = getInputTime();
+    totalTime = remainingTime;
+
+    updateDisplay();
+</script>
+
+</body>
+</html>
